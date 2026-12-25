@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>NeoCat loading</title></head><body>
+<script src="wasm_exec.js"></script><script src="wasm-bytes.js"></script><script src="transport.js"></script>
+<script>
+  window.onTailcatReady = function () {
+    NeoCatProtocol.install({ listen: function(o){return tailcatListen(o);}, dial: function(o){return tailcatDial(o);} });
+  };
+  (async function(){
+    try {
+      var go = new Go();
+      var module = await WebAssembly.instantiate(NeoCatWasmBytes(), go.importObject);
+      go.run(module.instance).catch(function(){document.title='NCATFAIL|runtime';});
+    } catch (_) { document.title='NCATFAIL|wasm'; }
+  })();
+</script></body></html>

@@ -1,0 +1,9 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Game UI Demo</NeoRuneModTitle>
+    <Version>1.0</Version>
+    <NeoRuneModAuthor>NeoPlayzGames</NeoRuneModAuthor>
+    <NeoRuneModAuthorUrl>https://www.nexusmods.com/profile/NeoPlayzGames</NeoRuneModAuthorUrl>
+    <NeoRuneModDescription>Adds to the game's own UI: a note under the quest tracker and in the pause menu, and a menu with a picture on F7.\nA NeoRune sample.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

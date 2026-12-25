@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NeoRune.Assets\NeoRune.Assets.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Mod code compiled into every mod (the main menu mark): inside the compiler, not with the SDK sources. -->
+    <Compile Remove="Embedded\**" />
+    <EmbeddedResource Include="Embedded\NeoRuneMark.cs" LogicalName="NeoRune.Embedded.NeoRuneMark.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
+  </ItemGroup>
+</Project>

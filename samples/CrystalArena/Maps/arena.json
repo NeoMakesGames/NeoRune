@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "title": "Crystal Arena",
+  "level": "Overworld",
+  "entry": [
+    -500,
+    0,
+    80
+  ],
+  "player": {
+    "model": "hero",
+    "health": 100,
+    "damage": 25,
+    "speed": 350,
+    "range": 180,
+    "cooldown": 0.45
+  },
+  "props": [
+    {
+      "model": "block",
+      "at": [
+        0,
+        0,
+        -50
+      ],
+      "scale": [
+        20,
+        20,
+        1
+      ]
+    },
+    {
+      "model": "block",
+      "at": [
+        0,
+        -1000,
+        150
+      ],
+      "scale": [
+        20,
+        1,
+        3
+      ]
+    },
+    {
+      "model": "block",
+      "at": [
+        0,
+        1000,
+        150
+      ],
+      "scale": [
+        20,
+        1,
+        3
+      ]
+    },
+    {
+      "model": "block",
+      "at": [
+        -1000,
+        0,
+        150
+      ],
+      "scale": [
+        1,
+        20,
+        3
+      ]
+    },
+    {
+      "model": "block",
+      "at": [
+        1000,
+        0,
+        150
+      ],
+      "scale": [
+        1,
+        20,
+        3
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "golem-0",
+      "enemy": "golem",
+      "at": [
+        300,
+        -350,
+        80
+      ]
+    },
+    {
+      "id": "golem-1",
+      "enemy": "golem",
+      "at": [
+        300,
+        0,
+        80
+      ]
+    },
+    {
+      "id": "golem-2",
+      "enemy": "golem",
+      "at": [
+        300,
+        350,
+        80
+      ]
+    }
+  ],
+  "navigation": {
+    "nodes": [],
+    "edges": []
+  }
+}

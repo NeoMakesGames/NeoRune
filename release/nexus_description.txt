@@ -1,0 +1,112 @@
+[size=5][b]NeoRune - C# Modding SDK[/b][/size]
+
+Write Minecraft Dungeons II mods in C#. NeoRune compiles your code into the same Blueprint bytecode the game's own Blueprints use and packs it as a normal Blueprint Loader mod. You don't need Unreal Engine: [i]dotnet build[/i] compiles, packs and installs your mod in seconds.
+
+[code]using NeoRune;
+using UE.Engine;
+
+public class ModActor : AActor
+{
+    protected override void ReceiveBeginPlay()
+    {
+        var pawn = UGameplayStatics.GetPlayerPawn(this, 0);   // player 1; World.Players(this) is everyone in local co-op
+        Log.Write(pawn != null ? "Hello, adventurer!" : "Hello from the menu!");
+        Timer.Start(this, nameof(Every5Seconds), 5f, loop: true);
+    }
+
+    void Every5Seconds() => Log.Write($"Still here in {World.LevelName(this)}");
+}[/code]
+
+[size=4][b]New in 2.0[/b][/size]
+[list]
+[*][b]Built for game version 1.2.2.0[/b] (The Humblers Awaken). Mods from 1.0 only need the new version number in their .csproj and a rebuild, unless they use something the game removed (the changelog shows the one common fix)
+[*][b]Your own sounds:[/b] .wav, .mp3, .ogg, .flac and .m4a files in a Sounds folder, and any of the game's ~4,900 sounds by name. They follow the game's volume sliders
+[*][b]Your own 3D models and materials:[/b] Blockbench, glTF and OBJ files in a Models folder, with bones and animations, on characters or placed in levels
+[*][b]Assets for other mods:[/b] classes, Blueprint interfaces, structs and enums at paths you choose
+[*][b]Game updates without the noise:[/b] builds only warn when a game update changed something your mod actually uses, and say what changed
+[*][b]Friendlier command line:[/b] [i]neorune --version[/i], help for each command, warnings for mistyped options, and readable errors
+[*][b]Safer installs:[/b] a mod's files are replaced all at once, so an interrupted install can't leave a mix that crashes the game
+[*][b]Experimental: your own levels and co-op[/b] for the game's real hero, with its own equipment and abilities: authored maps and rooms, goals, the game's own enemies tied to your level's progress, and item rewards. Rooms, goals and fights are confirmed in solo play; co-op (through the separate NeoCat mod, coming soon) and item rewards are not, so these APIs are marked experimental (warning NR0100) and may change in 2.1. Samples: Moon Gate and Moon Forge
+[/list]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]Real C#:[/b] classes, methods, properties, loops (foreach over lists, dictionaries and sets), switch statements and expressions, string interpolation and string.Format, List / Dictionary / HashSet and arrays, LINQ, your own structs (with methods) and enums, static fields, coroutines ([i]yield return Coroutine.Wait(1f)[/i]), pattern matching, lambdas and local functions
+[*][b]The whole game API with autocomplete:[/b] 18,000+ classes, structs, enums and functions generated from the game itself, including inventory, abilities, UI and the game's AngelScript classes
+[*][b]One command:[/b] [i]dotnet build[/i] type-checks, compiles, packs and copies the mod into [i]Paks\~mods[/i]. Unchanged mods rebuild in about a second
+[*][b]Errors while you type[/b] for C# that can't run in a Blueprint, with clear messages and fixes
+[*][b]When something goes wrong:[/b] [i]neorune crash[/i] explains the newest crash and names the mod and step that was running; [i]neorune perf[/i] shows what each of your functions costs; [i]neorune test[/i] runs your logic as tests without the game; [i]neorune tune[/i] changes a running mod's values while you play
+[*][b]Game updates:[/b] [i]neorune update[/i] lists which installed mods use something an update changed
+[*][b]Logging that works in the shipping game:[/b] [i]Log.Write[/i] and [i]neorune log[/i] (also live with --follow), an on-screen log viewer players can copy from, and a bytecode disassembler
+[*][b]Helpers for common jobs:[/b] web requests ([i]Http[/i]), timers that keep running while paused, your own widgets on screen ([i]ScreenWidget[/i]), reacting to the game's widgets as they appear ([i]WidgetWatcher[/i]), settings that players can also set from launch options ([i]Settings[/i]), dumping an actor's parts ([i]Debug.DumpActor[/i])
+[*][b]The game's own UI:[/b] put your widgets into its HUD and menu slots (quest tracker, minimap, toasts, pause menu...), open your own menus on its layers (Esc closes them like the game's), add to panels of any screen, show toasts, use buttons and text that look exactly like the game's, and play its UI sounds
+[*][b]Events instead of polling:[/b] the game's own messages (388 channels) and keys call your code when they happen
+[*][b]Mods that work together:[/b] messages between mods, and requirements ("needs Better Armor 2.0") checked by [i]neorune doctor[/i]
+[*][b]Saving and languages:[/b] your own data saved across restarts, and your mod's text in the player's language
+[*][b]Calls the game's AngelScript functions:[/b] the ones that return nothing, which is almost all of them
+[*][b]Pictures:[/b] PNG / JPG files in an Images folder, packed into the mod and shown in your widgets
+[*][b]Blueprint Loader 2.0's Mods tab:[/b] your mod's name, version, author and description, and a settings page (toggles, sliders, choices, keybinds, text, colours, buttons) declared with a few attributes. Blueprint Loader saves the values
+[*][b]A shared "N NeoRune mods loaded" mark:[/b] shown faintly once at the bottom right of the main menu, counting the NeoRune mods installed
+[*][b]Steam and Xbox app versions:[/b] Steam, Game Pass and the Minecraft Launcher, installed on any drive
+[*][b]Setup check:[/b] [i]neorune doctor[/i] checks the game folder, Blueprint Loader and your installed mods, and says what to fix
+[*][b]Update friendly:[/b] the API is regenerated from the game after patches, so mods usually only need a rebuild
+[*][b]Releasing:[/b] [i]neorune pack[/i] builds in Release and zips your mod for Nexus, with a README
+[*][b]Templates:[/b] a plain mod, a HUD widget, a menu on a key, and a mod with a settings page
+[/list]
+
+[size=4][b]Samples[/b][/size]
+[list]
+[*][b]HelloScreen:[/b] shows "NeoRune mod loaded" on the main menu, to check your setup
+[*][b]HelloNeoRune:[/b] a tour of the language features
+[*][b]EnemyRadar:[/b] logs how many enemies are near you and the closest one's distance and health
+[*][b]SettingsDemo:[/b] a banner you set up from its page in the Mods tab
+[*][b]GameUIDemo:[/b] a note under the quest tracker and in the pause menu, and a menu with a picture on F7
+[*][b]SoundDemo, ModelDemo:[/b] your own sounds, and Blockbench / glTF models on your character and in the level
+[*][b]Moon Gate, Moon Forge (experimental):[/b] walk-in rooms with shared gates, and a fight against the game's own enemies as a level goal
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Windows and the [url=https://dotnet.microsoft.com/download].NET 10 SDK[/url]
+[*]Minecraft Dungeons II: the Steam or Xbox app (Game Pass, Minecraft Launcher) version
+[*][url=https://www.nexusmods.com/minecraftdungeons2/mods/2]Blueprint Loader[/url] in the game, to run the mods you make
+[*]Any editor: Visual Studio, Rider or VS Code
+[/list]
+Players of your mods only need Blueprint Loader.
+
+[size=4][b]Getting started[/b][/size]
+[list=1]
+[*]Install the template and the command line tool:
+[code]dotnet new install NeoRune.Templates
+dotnet tool install -g NeoRune.Tool[/code]
+[*]Create a mod:
+[code]dotnet new neorune-mod -n MyMod
+cd MyMod[/code]
+[*]Close the game and build. The mod is installed into [i]Paks\~mods\MyMod[/i]:
+[code]dotnet build[/code]
+[*]Start the game and read your mod's log (the template mod only writes to its log, so nothing changes on screen):
+[code]neorune log MyMod[/code]
+[/list]
+To see a mod on screen first, build the HelloScreen sample: it shows "NeoRune mod loaded" on the main menu. If a mod doesn't seem to run, run [i]neorune doctor[/i] in its folder.
+
+[size=4][b]Documentation[/b][/size]
+The download on the Files tab contains the full documentation and the samples (no executables: NeoRune itself comes from NuGet). It includes the documentation in the [i]docs[/i] folder: getting started, writing mods (events, game functions, properties, structs, collections, timers, delegates, data tables, saving, UI), the supported C# subset, the SDK reference, troubleshooting, and publishing your mod on Nexus.
+
+[size=4][b]Limitations[/b][/size]
+[list]
+[*]Mods use a subset of C#: no exceptions or async/await (coroutines instead); lambdas other than LINQ's can't use the enclosing method's local variables. The editor shows an error for anything unsupported, with what to use instead.
+[*]AngelScript functions that return a value can't be called (nothing comes back through the route NeoRune uses); NeoRune flags them while you type. Their properties can be read and written.
+[*]Mods can't read text or config files at run time (the game has no file-reading functions for them): translations and pictures are built into the mod, and [i]ModSave[/i] / [i]Settings[/i] keep data in save games.
+[*]Mods run client-side only.
+[/list]
+
+[size=4][b]How it works[/b][/size]
+NeoRune reads the game's reflection data to generate the C# API, uses Roslyn (the C# compiler) to understand your code, turns it into Unreal Kismet bytecode, and writes cooked UE 5.6 Blueprint packages that Blueprint Loader loads like any other mod. Nothing is injected into the game.
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*][url=https://github.com/atenfyr/UAssetAPI]UAssetAPI[/url] by atenfyr (MIT)
+[*][url=https://github.com/trumank/retoc]retoc[/url] and [url=https://github.com/trumank/repak]repak[/url] by trumank (MIT / Apache-2.0)
+[*][url=https://github.com/dotnet/roslyn]Roslyn[/url] (MIT)
+[*][url=https://www.nexusmods.com/minecraftdungeons2/mods/2]Blueprint Loader[/url] by Ewan Howell
+[/list]

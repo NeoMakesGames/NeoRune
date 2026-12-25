@@ -1,0 +1,16 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <NeoRuneModTitle>NeoCat</NeoRuneModTitle>
+    <Version>0.5.2</Version>
+    <NeoRuneModDescription>Shared Blueprint-only Tailcat/DERP library/API. Bundled WebAssembly, relay-assisted address bootstrap. No Native Loader, helper program, or gameplay fallback to the old relay.</NeoRuneModDescription>
+    <NeoRuneModDescription Condition="'$(NeoCatNative)' == 'true'">Native Tailcat library/API with direct UDP when available, automatic startup through Native Loader, immediate sends and waiting receivers. Relay exchanges connection details only.</NeoRuneModDescription>
+    <NeoRuneInstall>false</NeoRuneInstall>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/NeoCat.Runtime/*.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Remove="../../src/NeoCat.Runtime/BrowserHost.cs" Condition="'$(NeoCatNative)' == 'true'" />
+    <Compile Include="../../src/NeoCat.Native/*.cs" Link="Runtime/%(Filename)%(Extension)" Condition="'$(NeoCatNative)' == 'true'" />
+  </ItemGroup>
+</Project>

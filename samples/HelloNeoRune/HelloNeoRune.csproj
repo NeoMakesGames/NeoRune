@@ -1,0 +1,3 @@
+﻿<Project Sdk="NeoRune.Sdk/2.0.0">
+  <!-- That's the whole project file. dotnet build compiles, packs and installs into ~mods. -->
+</Project>

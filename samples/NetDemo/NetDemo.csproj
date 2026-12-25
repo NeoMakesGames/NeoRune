@@ -1,0 +1,7 @@
+﻿<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Net Demo</NeoRuneModTitle>
+    <NeoRuneRequires>NeoCat&gt;=0.2.0</NeoRuneRequires>
+    <NeoRuneModDescription>Playing together (everyone needs the mod): F6 checks a connected Tailcat route, F7 waves, F8 changes your shared hat colour, F9 starts the next party round. Automatic in-game address sharing; no old relay fallback.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

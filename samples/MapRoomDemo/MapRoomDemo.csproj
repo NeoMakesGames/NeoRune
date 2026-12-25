@@ -1,0 +1,9 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <NeoRuneModTitle>Map Room Foundation Example</NeoRuneModTitle>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneModDescription>Deferred-build 2.0 example: asynchronously load and unload a cooked room.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

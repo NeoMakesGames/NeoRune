@@ -1,0 +1,10 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <NeoRuneModTitle>Crystal Arena</NeoRuneModTitle>
+    <NeoRuneRequires>NeoCat&gt;=0.4.0</NeoRuneRequires>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneModDescription>NeoRune 2.0 source example: authored arena, shared enemy combat, dodging, respawn and inventory reward receipts.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

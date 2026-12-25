@@ -1,0 +1,10 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <Version>0.1.2</Version>
+    <NeoRuneModTitle>Moon Foundry — native Offline encounter</NeoRuneModTitle>
+    <NeoRuneModDescription>Ground-checked authored room and native factory enemy, normal hero/gear/combat, scoped cleanup and detailed lifecycle diagnostics. Experimental solo test.</NeoRuneModDescription>
+    <NeoRuneInstall>false</NeoRuneInstall>
+  </PropertyGroup>
+</Project>

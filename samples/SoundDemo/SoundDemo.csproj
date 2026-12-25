@@ -1,0 +1,6 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Sound Demo</NeoRuneModTitle>
+    <NeoRuneModDescription>F6: a chime (the mod's own Sounds/chime.wav). F7: a game sound 5 m ahead. F8: a fire crackling on you, until F8 again.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

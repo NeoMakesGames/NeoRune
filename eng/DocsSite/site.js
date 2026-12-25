@@ -1,0 +1,1 @@
+const b=document.querySelector('.menu'),s=document.querySelector('.sidebar');b?.addEventListener('click',()=>s.classList.toggle('open'));document.addEventListener('click',e=>{if(innerWidth<=820&&s.classList.contains('open')&&!s.contains(e.target)&&e.target!==b)s.classList.remove('open')});

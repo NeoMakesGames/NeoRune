@@ -1,0 +1,8 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>NeoCat Star Party</NeoRuneModTitle>
+    <NeoRuneModDescription>Shared orbiting crystals, F6 starbursts, F8 colours and F9 disco party theme. F5 ping, F7 ten-message reliability test, F10 logs. Requires NeoCat native on both PCs.</NeoRuneModDescription>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneRequires>NeoCat&gt;=0.3.0</NeoRuneRequires>
+  </PropertyGroup>
+</Project>

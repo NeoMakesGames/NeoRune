@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>neorune</AssemblyName>
+    <!-- dotnet tool install -g NeoRune.Tool -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>neorune</ToolCommandName>
+    <PackageId>NeoRune.Tool</PackageId>
+    <Version>$(NeoRuneVersion)</Version>
+    <Version Condition="'$(Version)' == ''">2.0.0</Version>
+    <Authors>NeoPlayzGames</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 NeoMakesGames / NeoPlayzGames</Copyright>
+    <PackageTags>minecraft-dungeons-2;modding;unreal-engine;blueprint;kismet;roslyn</PackageTags>
+    <PackageProjectUrl>https://www.nexusmods.com/minecraftdungeons2/mods/47</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/NeoMakesGames/NeoRune</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>The neorune command line for NeoRune, the C# modding SDK for Minecraft Dungeons II: read your mod's log (neorune log), explain crashes (neorune crash), check installed mods after game updates (neorune update), measure your mod (neorune perf), test its logic without the game (neorune test), tune it live (neorune tune), zip it for Nexus (neorune pack), see the bytecode your C# compiled to (neorune disasm), and, for SDK maintainers, dump the running game's API and diff it after game updates.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NeoRune.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NeoRune.Assets\NeoRune.Assets.csproj" />
+    <ProjectReference Include="..\NeoRune.Packaging\NeoRune.Packaging.csproj" />
+    <ProjectReference Include="..\NeoRune.Discovery\NeoRune.Discovery.csproj" />
+    <ProjectReference Include="..\NeoRune.Bindings\NeoRune.Bindings.csproj" />
+    <ProjectReference Include="..\NeoRune.Compiler\NeoRune.Compiler.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- retoc and repak travel with the tool (used by "neorune build"). -->
+    <None Include="..\..\tools\*" Exclude="..\..\tools\oo2core_*_win64.dll" Pack="false" CopyToOutputDirectory="PreserveNewest" Link="tools\%(Filename)%(Extension)" />
+    <!-- The API of each game build NeoRune knows (used by "neorune update" to see what a game update changed). -->
+    <None Include="..\..\data\api\*.json.gz" Pack="false" CopyToOutputDirectory="PreserveNewest" Link="api\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\eng\package-readmes\NeoRune.Tool.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

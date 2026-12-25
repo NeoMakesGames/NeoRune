@@ -1,0 +1,115 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "free",
+  "box_uv": false
+ },
+ "name": "crate",
+ "resolution": {
+  "width": 16,
+  "height": 16
+ },
+ "elements": [
+  {
+   "name": "crate",
+   "type": "cube",
+   "uuid": "00000000-0000-0000-0000-000000000001",
+   "from": [
+    -8,
+    0,
+    -8
+   ],
+   "to": [
+    8,
+    16,
+    8
+   ],
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "inflate": 0,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": 0
+    }
+   }
+  }
+ ],
+ "outliner": [
+  {
+   "name": "crate",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "uuid": "00000000-0000-0000-0000-000000000003",
+   "children": [
+    "00000000-0000-0000-0000-000000000001"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "wood",
+   "uuid": "00000000-0000-0000-0000-000000000002",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR4nGNw0xX5TwlmgDGmZZqThFEMgAmQohlGMyBrJMYQdPUM6JrwGYJNLYYBuAzBJYbVAGxOxaUGpwHIIY1PnnYGUOQFigKRomikKCFRlJQpzkyUYAAE0/jofyjTjgAAAABJRU5ErkJggg==",
+   "uv_width": 16,
+   "uv_height": 16
+  }
+ ],
+ "animations": []
+}

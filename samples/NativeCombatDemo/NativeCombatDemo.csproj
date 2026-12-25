@@ -1,0 +1,11 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <NeoRuneModTitle>Moon Forge — native combat test</NeoRuneModTitle>
+    <Version>0.1.1</Version>
+    <NeoRuneRequires>NeoCat&gt;=0.4.0</NeoRuneRequires>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneModDescription>Normal hero and real game-owned enemies, native health/death observation, optional shared golem appearance and combat-gated objectives through NeoCat. No fake damage or client dummy spawning.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

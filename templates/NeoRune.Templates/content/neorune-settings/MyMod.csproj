@@ -1,0 +1,17 @@
+<Project Sdk="NeoRune.Sdk/NEORUNE_SDK_VERSION">
+  <!--
+    dotnet build   compiles the mod and installs it into the game's Paks\~mods\MyMod folder.
+    Close the game before building: it locks the mod files while running.
+    Optional settings:
+      <NeoRuneModName>MyMod</NeoRuneModName>        folder name under Content/Mods (default: project name)
+      <NeoRuneInstall>false</NeoRuneInstall>        only build, don't copy into the game
+      <NeoRuneGameDir>D:\Games\Minecraft Dungeons II</NeoRuneGameDir>   if the game is not found automatically
+  -->
+  <PropertyGroup>
+    <!-- Shown in the Mods tab of the game's settings (Blueprint Loader 2.0). \n in the description is a line break. -->
+    <NeoRuneModTitle>MyMod</NeoRuneModTitle>
+    <Version>1.0</Version>
+    <NeoRuneModAuthor></NeoRuneModAuthor>
+    <NeoRuneModDescription></NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <Version>0.1.3</Version>
+    <NeoRuneModTitle>NeoCat Offline hosting test</NeoRuneModTitle>
+    <NeoRuneModDescription>Host the initialized Offline world, share a private invitation and join through native Tailcat UDP.</NeoRuneModDescription>
+    <NeoRuneRequires>NeoCat&gt;=0.5.2</NeoRuneRequires>
+    <NeoRuneInstall>false</NeoRuneInstall>
+  </PropertyGroup>
+</Project>

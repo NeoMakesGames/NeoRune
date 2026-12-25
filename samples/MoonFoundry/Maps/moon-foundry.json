@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "title": "Moon Foundry",
+  "level": "Overworld",
+  "entry": [
+    0,
+    0,
+    0
+  ],
+  "player": {
+    "mode": "native"
+  },
+  "props": [
+    {
+      "model": "stone",
+      "at": [
+        700,
+        0,
+        -8
+      ],
+      "scale": [
+        14,
+        9,
+        0.16
+      ],
+      "solid": true
+    },
+    {
+      "model": "stone",
+      "at": [
+        0,
+        -450,
+        120
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        2.4
+      ],
+      "solid": true
+    },
+    {
+      "model": "stone",
+      "at": [
+        0,
+        450,
+        120
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        2.4
+      ],
+      "solid": true
+    },
+    {
+      "model": "stone",
+      "at": [
+        1400,
+        -450,
+        120
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        2.4
+      ],
+      "solid": true
+    },
+    {
+      "model": "stone",
+      "at": [
+        1400,
+        450,
+        120
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        2.4
+      ],
+      "solid": true
+    },
+    {
+      "model": "blue",
+      "at": [
+        150,
+        0,
+        2
+      ],
+      "scale": [
+        0.7,
+        2,
+        0.04
+      ],
+      "solid": false
+    },
+    {
+      "model": "gold",
+      "at": [
+        1250,
+        0,
+        2
+      ],
+      "scale": [
+        0.7,
+        2,
+        0.04
+      ],
+      "solid": false
+    }
+  ],
+  "navigation": {
+    "nodes": [
+      [
+        150,
+        0,
+        0
+      ],
+      [
+        700,
+        0,
+        0
+      ],
+      [
+        1250,
+        0,
+        0
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Asset Interop Example</NeoRuneModTitle>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneModDescription>NeoRune 1.6: fixed paths, interfaces, structs, enums, function libraries and compiler regression checks.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

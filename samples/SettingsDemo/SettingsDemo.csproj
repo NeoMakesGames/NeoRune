@@ -1,0 +1,9 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Settings Demo</NeoRuneModTitle>
+    <Version>1.0</Version>
+    <NeoRuneModAuthor>NeoPlayzGames</NeoRuneModAuthor>
+    <NeoRuneModAuthorUrl>https://www.nexusmods.com/profile/NeoPlayzGames</NeoRuneModAuthorUrl>
+    <NeoRuneModDescription>A banner you set up from this page: its text, colour, size and position, and a key that shows or hides it.\nA NeoRune sample.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+bin/
+obj/
+out/
+*.user
+.vs/
+artifacts/
+__pycache__/
+*.pyc
+tools/oo2core_*_win64.dll
+.claude/

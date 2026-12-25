@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "NeoPlayzGames",
+  "classifications": [ "Game", "Mod", "Minecraft Dungeons II" ],
+  "identity": "NeoRune.Mod",
+  "name": "NeoRune mod for Minecraft Dungeons II",
+  "shortName": "neorune-mod",
+  "sourceName": "MyMod",
+  "preferNameDirectory": true,
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": {
+    "SdkVersion": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "2.0.0",
+      "replaces": "NEORUNE_SDK_VERSION",
+      "description": "NeoRune.Sdk version to use."
+    }
+  }
+}

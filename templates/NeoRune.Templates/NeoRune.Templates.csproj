@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageType>Template</PackageType>
+    <PackageId>NeoRune.Templates</PackageId>
+    <Version>$(NeoRuneVersion)</Version>
+    <Version Condition="'$(Version)' == ''">2.0.0</Version>
+    <Authors>NeoPlayzGames</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 NeoMakesGames / NeoPlayzGames</Copyright>
+    <PackageTags>minecraft-dungeons-2;modding;unreal-engine;blueprint;kismet;roslyn</PackageTags>
+    <PackageProjectUrl>https://www.nexusmods.com/minecraftdungeons2/mods/47</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/NeoMakesGames/NeoRune</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>dotnet new template for NeoRune, the C# modding SDK for Minecraft Dungeons II. "dotnet new neorune-mod -n MyMod" creates a ready-to-build mod (also neorune-hud, neorune-menu, neorune-settings); "dotnet build" compiles it and installs it into the game.</Description>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn);NU5128;NU5017</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="content\**\*" Exclude="content\**\bin\**;content\**\obj\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\eng\package-readmes\NeoRune.Templates.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

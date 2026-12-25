@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Packs the NeoRune MSBuild SDK. Run eng/build.ps1, which stages tools and reference assemblies first. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>NeoRune.Sdk</PackageId>
+    <Version>$(NeoRuneVersion)</Version>
+    <Version Condition="'$(Version)' == ''">2.0.0</Version>
+    <PackageType>MSBuildSdk</PackageType>
+    <Authors>NeoPlayzGames</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 NeoMakesGames / NeoPlayzGames</Copyright>
+    <PackageTags>minecraft-dungeons-2;modding;unreal-engine;blueprint;kismet;roslyn</PackageTags>
+    <PackageProjectUrl>https://www.nexusmods.com/minecraftdungeons2/mods/47</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/NeoMakesGames/NeoRune</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Description>Write Minecraft Dungeons II mods in C#. This MSBuild project SDK compiles C# into Unreal Blueprint bytecode and packs it as a Blueprint Loader mod: dotnet build type-checks, compiles, packs and installs the mod into the game's ~mods folder. Includes C# bindings for the whole game API (18,000+ types generated from the game), helpers for logging and timers, and editor diagnostics for unsupported C#. No Unreal Engine required.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128;NU5100;NU5110;NU5111;NU5119</NoWarn>
+    <NeoRuneStaging>$(MSBuildThisFileDirectory)..\..\artifacts\sdk\</NeoRuneStaging>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Sdk\**" Pack="true" PackagePath="Sdk\" />
+    <None Include="src\**\*.cs" Pack="true" PackagePath="src\" />
+    <None Include="$(NeoRuneStaging)tools\**" Pack="true" PackagePath="tools\" />
+    <None Include="$(NeoRuneStaging)ref\**" Pack="true" PackagePath="ref\" />
+    <None Include="$(NeoRuneStaging)analyzers\**" Pack="true" PackagePath="analyzers\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\eng\package-readmes\NeoRune.Sdk.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

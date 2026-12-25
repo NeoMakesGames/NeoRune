@@ -1,0 +1,6 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Model Demo</NeoRuneModTitle>
+    <NeoRuneModDescription>A Blockbench top hat (Models/tophat.bbmodel) on your head that wobbles as you run. F6: tip it. F7: idle bob on / off. F8: a row of cubes in the game's materials. F9: a row of solid crates.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

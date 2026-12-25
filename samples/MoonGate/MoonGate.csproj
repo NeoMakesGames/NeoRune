@@ -1,0 +1,11 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <!-- Uses NeoRune 2.0's experimental level/co-op APIs on purpose. -->
+    <NoWarn>$(NoWarn);NR0100</NoWarn>
+    <NeoRuneModTitle>Moon Gate — native hero level test</NeoRuneModTitle>
+    <Version>0.1.0</Version>
+    <NeoRuneRequires>NeoCat&gt;=0.4.0</NeoRuneRequires>
+    <NeoRuneInstall>false</NeoRuneInstall>
+    <NeoRuneModDescription>Authored walk-in rooms with the normal hero, shared objectives and gates. Experimental native movement/co-op validation; not native mission registration.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>

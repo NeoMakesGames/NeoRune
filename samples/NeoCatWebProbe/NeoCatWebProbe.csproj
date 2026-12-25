@@ -1,0 +1,7 @@
+<Project Sdk="NeoRune.Sdk/1.1.0-preview.1">
+  <PropertyGroup>
+    <NeoRuneModTitle>NeoCat Browser Runtime Probe</NeoRuneModTitle>
+    <NeoRuneModDescription>One batched loader-free diagnostic: built-in browser, JavaScript bridge, WebAssembly and a real Tailcat browser echo. Contacts the official Tailcat browser demo. No Native Loader required.</NeoRuneModDescription>
+    <NeoRuneInstall>false</NeoRuneInstall>
+  </PropertyGroup>
+</Project>

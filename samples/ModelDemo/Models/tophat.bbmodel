@@ -1,0 +1,38 @@
+{
+  "meta": {"format_version": "4.10", "model_format": "free", "box_uv": false},
+  "name": "tophat",
+  "resolution": {"width": 16, "height": 16},
+  "elements": [
+    {"name": "brim", "type": "cube", "uuid": "e0000000-0000-0000-0000-000000000001", "from": [-6, 0, -6], "to": [6, 1, 6], "origin": [0, 0, 0], "faces": {"north":{"uv":[0,0,8,8],"texture":0},"east":{"uv":[0,0,8,8],"texture":0},"south":{"uv":[0,0,8,8],"texture":0},"west":{"uv":[0,0,8,8],"texture":0},"up":{"uv":[0,0,8,8],"texture":0},"down":{"uv":[0,8,8,16],"texture":0}}},
+    {"name": "crown", "type": "cube", "uuid": "e0000000-0000-0000-0000-000000000002", "from": [-4, 1, -4], "to": [4, 10, 4], "origin": [0, 0, 0], "faces": {"north":{"uv":[0,0,8,8],"texture":0},"east":{"uv":[0,0,8,8],"texture":0},"south":{"uv":[0,0,8,8],"texture":0},"west":{"uv":[0,0,8,8],"texture":0},"up":{"uv":[0,0,8,8],"texture":0},"down":{"uv":[0,8,8,16],"texture":0}}},
+    {"name": "band", "type": "cube", "uuid": "e0000000-0000-0000-0000-000000000003", "from": [-4, 1, -4], "to": [4, 3, 4], "inflate": 0.25, "origin": [0, 0, 0], "faces": {"north":{"uv":[8,0,16,8],"texture":0},"east":{"uv":[8,0,16,8],"texture":0},"south":{"uv":[8,0,16,8],"texture":0},"west":{"uv":[8,0,16,8],"texture":0},"up":{"uv":[8,0,16,8],"texture":0},"down":{"uv":[0,8,8,16],"texture":0}}}
+  ],
+  "outliner": [
+    {"name": "hat", "origin": [0, 0, 0], "rotation": [0, 0, 0], "uuid": "g0000000-0000-0000-0000-000000000001", "children": [
+      "e0000000-0000-0000-0000-000000000001", "e0000000-0000-0000-0000-000000000002", "e0000000-0000-0000-0000-000000000003"
+    ]}
+  ],
+  "textures": [
+    {"name": "tophat.png", "width": 16, "height": 16, "uv_width": 16, "uv_height": 16, "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACjSURBVDhPfdJBCsJQDIThrMvjIcHGYrH0mJ7JA3gAD+CVIi8LkV+dRWEifFMYa+7HXJZzbtue83zKdb3k529XD/kYAUvuHvnwyKdH3jy+biNgicLjNgKWKDxuI2CJwuM2ApYoXBsQsETh2oCAJfzb+Fjvh5ymlq31/JX/vfm9AQGzwrUBAbPCtQEBs8L1HRAwK1wbEDArXBsQMCtcGxAwKzzuF3briK8lChjgAAAAAElFTkSuQmCC"}
+  ],
+  "animations": [
+    {"name": "idle", "loop": "loop", "length": 2, "animators": {"g0000000-0000-0000-0000-000000000001": {"name": "hat", "type": "bone", "keyframes": [
+      {"channel": "position", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 0, "interpolation": "catmullrom"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "0.5", "z": "0"}], "time": 1, "interpolation": "catmullrom"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 2, "interpolation": "catmullrom"},
+      {"channel": "rotation", "data_points": [{"x": "0", "y": "0", "z": "-3"}], "time": 0, "interpolation": "catmullrom"},
+      {"channel": "rotation", "data_points": [{"x": "0", "y": "0", "z": "3"}], "time": 1, "interpolation": "catmullrom"},
+      {"channel": "rotation", "data_points": [{"x": "0", "y": "0", "z": "-3"}], "time": 2, "interpolation": "catmullrom"}
+    ]}}},
+    {"name": "tip", "loop": "once", "length": 1.2, "animators": {"g0000000-0000-0000-0000-000000000001": {"name": "hat", "type": "bone", "keyframes": [
+      {"channel": "rotation", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 0, "interpolation": "linear"},
+      {"channel": "rotation", "data_points": [{"x": "-30", "y": "0", "z": "0"}], "time": 0.35, "interpolation": "catmullrom"},
+      {"channel": "rotation", "data_points": [{"x": "-30", "y": "0", "z": "0"}], "time": 0.7, "interpolation": "catmullrom"},
+      {"channel": "rotation", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 1.2, "interpolation": "linear"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 0, "interpolation": "linear"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "2", "z": "-1"}], "time": 0.35, "interpolation": "catmullrom"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "2", "z": "-1"}], "time": 0.7, "interpolation": "catmullrom"},
+      {"channel": "position", "data_points": [{"x": "0", "y": "0", "z": "0"}], "time": 1.2, "interpolation": "linear"}
+    ]}}}
+  ]
+}

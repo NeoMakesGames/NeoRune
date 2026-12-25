@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "model": "golem",
+  "health": 150,
+  "speed": 135,
+  "damage": 12,
+  "range": 130,
+  "aggro": 2000,
+  "cooldown": 1.2,
+  "idle": "idle",
+  "walk": "walk",
+  "attack": "attack",
+  "death": "death",
+  "rewards": []
+}
